@@ -1,0 +1,55 @@
+[package]
+name = "my_slint_app"
+version = "0.1.0"
+authors = ["Draponoid"]
+description = "Aboba"
+homepage = "https://github.com/serz8/my_slint_app"
+edition = "2024"
+
+[lib]
+name = "my_slint_app"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+slint = { version = "1.15.1", features = ["renderer-skia", "backend-android-activity-06"] }
+rusqlite = { version = "0.31", features = ["bundled"] }
+reqwest = { version = "0.11", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rsa = "0.9"
+rand = "0.8"
+sha2 = "0.10"
+base64 = "0.22"
+secrecy = "0.8"       
+argon2 = "0.5"        
+image = "0.25.10"
+keyring = "3.0"
+aes-gcm = "0.10.3"
+uuid = { version = "1.22.0", features = ["v4"] }
+blurhash = "0.2.0"
+gif = "0.13"
+lazy_static = "1.5.0"
+futures = "0.3.32"
+tokio = "1.50.0"
+urlencoding = "2.1.3"
+opener = "0.8.4"
+emojis = "0.8"
+
+[build-dependencies]
+slint-build = "1.15.1"
+winres = "0.1"
+
+[package.metadata.wix]
+# Отключаем обязательное лицензионное соглашение (EULA)
+eula = false
+# Указываем, что нам не нужен диалог с лицензией в инсталлере
+license = false
+
+[package.metadata.android]
+package = "com.draponoid.messenger"
+apk_name = "Messenger"
+sdk_targets = [33]
+min_sdk_version = 24
+target_sdk_version = 33
+build_targets = ["aarch64-linux-android"]
+android_permissions = ["INTERNET","ACCESS_NETWORK_STATE"]
